@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Small Question</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#141e30,#243b55);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+background:rgba(0,0,0,0.4);
+padding:30px;
+border-radius:20px;
+width:85%;
+max-width:500px;
+position:relative;
+}
+
+#envelope{
+font-size:65px;
+cursor:pointer;
+}
+
+#text{
+font-size:22px;
+line-height:1.6;
+margin-top:20px;
+min-height:150px;
+}
+
+button{
+padding:10px 25px;
+font-size:18px;
+border:none;
+border-radius:25px;
+margin:10px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d79;
+color:white;
+}
+
+#no{
+background:#666;
+color:white;
+position:absolute;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="envelope">💌</div>
+
+<div id="text"></div>
+
+<div id="buttons" style="display:none">
+<button id="yes">Haan</button>
+<button id="no">Na</button>
+</div>
+
+</div>
+
+<script>
+
+let lines=[
+"Ek chhoti si khwahish hai tumse milne ki...",
+"Momos ke bahane thodi baatein karne ki...",
+"Agar main kahun iss weekend milte hain kahin...",
+"Toh tum aaogi naa..?",
+"Yaa fir kahogi naa...??"
+]
+
+let i=0
+
+document.getElementById("envelope").onclick=function(){
+
+document.getElementById("envelope").style.display="none"
+
+showLines()
+
+}
+
+function showLines(){
+
+if(i<lines.length){
+
+document.getElementById("text").innerHTML+=lines[i]+"<br><br>"
+
+i++
+
+setTimeout(showLines,1200)
+
+}else{
+
+document.getElementById("buttons").style.display="block"
+
+}
+
+}
+
+let yes=document.getElementById("yes")
+let no=document.getElementById("no")
+
+let size=18
+
+yes.onclick=function(){
+
+window.location.href="https://wa.me/919820766822text=Haan%20😊"
+
+}
+
+function moveNo(){
+
+let x=Math.random()*80
+let y=Math.random()*80
+
+no.style.left=x+"%"
+no.style.top=y+"%"
+
+size+=3
+yes.style.fontSize=size+"px"
+
+}
+
+no.addEventListener("mouseover",moveNo)
+no.addEventListener("touchstart",moveNo)
+
+function createHeart(){
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"%"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+
+}
+
+setInterval(createHeart,800)
+
+</script>
+
+</body>
+</html>
